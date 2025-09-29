@@ -1,0 +1,55 @@
+@url = http://localhost:3000/api
+
+### 
+GET {{url}}/calculos
+
+### 
+GET {{url}}/calculos/2
+
+### validacion body
+POST {{url}}/calculos
+Content-Type: application/json
+
+{
+    "base": 4,
+    "altura": -7
+}
+
+### validacion id
+PUT {{url}}/calculos/1s
+Content-Type: application/json
+
+{
+    "base": 293.234,
+    "altura": 10212.233
+}
+
+### Crear 1er calculo
+POST {{url}}/calculos
+Content-Type: application/json
+
+{
+    "base": 4.2,
+    "altura": 4.3
+}
+
+### Crear 2do calculo 
+POST {{url}}/calculos
+Content-Type: application/json
+
+{
+    "base": 4,
+    "altura": 6
+}
+
+### Modificar calculo
+PUT {{url}}/calculos/6
+Content-Type: application/json
+
+{
+    "base": 3.3,
+    "altura": 2.3
+}
+
+###
+DELETE {{url}}/calculos/7
