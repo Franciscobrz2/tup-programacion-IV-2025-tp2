@@ -1,0 +1,75 @@
+@url = http://localhost:3000/api
+
+### 
+GET {{url}}/alumnos
+### 
+GET {{url}}/alumnos/1
+### Vlidar id
+GET {{url}}/alumnos/44
+### Vlidar id
+GET {{url}}/alumnos/3s
+
+### Primero se crea la materia o ya debe estar cargada
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+    "materia": "Matematica"
+}
+###
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+    "materia": "Calculos I"
+}
+### Una API para crear todo junto
+POST {{url}}/alumnos/notas/materias
+Content-Type: application/json
+
+{
+    "nombre": "Julieta Alvarez",
+    "materia_id": 2,
+    "nota1": 10,
+    "nota2": 10,
+    "nota3": 9
+}
+### Si el cliente ya sabe las notas de esa materia.
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre":"Julieta Carrizo",
+    "notas_id": 1
+}
+### Validacion para verificar si el alumno ya esta en la materia
+PUT {{url}}/alumnos/1
+Content-Type: application/json
+
+{
+    "nombre":"Julieta",
+    "notas_id": 1
+}
+
+### Se modifica el nombre materia
+PUT {{url}}/alumnos/1
+Content-Type: application/json
+
+{
+    "nombre":"Julieta",
+    "notas_id": 3
+}
+
+### Se modifica nota 
+PUT {{url}}/notas/1
+Content-Type: application/json
+
+{
+    "nota1": 7,
+    "nota2": 8,
+    "nota3": 9,
+    "materia_id": 1
+}
+
+### 
+DELETE {{url}}/alumnos/2

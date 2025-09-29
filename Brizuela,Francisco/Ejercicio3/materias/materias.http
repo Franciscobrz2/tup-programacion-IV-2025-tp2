@@ -1,0 +1,33 @@
+@url = http://localhost:3000/api
+
+### 
+GET {{url}}/materias
+
+### Obtener por id
+GET {{url}}/materias/1
+
+### La materia no se puede repetir
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+    "materia": "Fisica"
+}
+
+### La materia no se puede repetir
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+    "materia": "Matematica"
+}
+### Se modifica nota 
+PUT {{url}}/materias/1
+Content-Type: application/json
+
+{
+    "materia": "Fisica  II"
+}
+
+###
+DELETE {{url}}/materias/1

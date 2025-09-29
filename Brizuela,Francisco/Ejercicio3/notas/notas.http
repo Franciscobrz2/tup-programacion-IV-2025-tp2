@@ -1,0 +1,43 @@
+@url = http://localhost:3000/api
+
+### 
+GET {{url}}/notas
+
+### Obtener por id
+GET {{url}}/notas/1
+
+### Si se quiere crear nota con 
+## una materia ya sabida por el cliente.
+POST {{url}}/notas
+Content-Type: application/json
+
+{
+    "nota1": 8,
+    "nota2": 7.3,
+    "nota3": 10,
+    "materia_id": 1
+}
+### Validacion de notas.
+POST {{url}}/notas
+Content-Type: application/json
+
+{
+    "nota1": 8,
+    "nota2": 7.3,
+    "nota3": 11,
+    "materia_id": 1
+}
+
+### Se modifica nota 
+PUT {{url}}/notas/1
+Content-Type: application/json
+
+{
+    "nota1": 10,
+    "nota2": 8,
+    "nota3": 9,
+    "materia_id": 1
+}
+
+###
+DELETE {{url}}/notas/1
