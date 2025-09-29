@@ -1,0 +1,33 @@
+@url = http://localhost:3000/api
+
+### 
+GET {{url}}/completadas
+
+### Obtener por id
+GET {{url}}/completadas/1
+
+### Completada no se puede repetir
+POST {{url}}/completadas
+Content-Type: application/json
+
+{
+    "completada": "si"
+}
+
+### Completada no se puede repetir
+POST {{url}}/completadas
+Content-Type: application/json
+
+{
+    "completada": "no"
+}
+### Se modifica completada 
+PUT {{url}}/completadas/1
+Content-Type: application/json
+
+{
+    "completada": "1"
+}
+
+###
+DELETE {{url}}/completadas/1

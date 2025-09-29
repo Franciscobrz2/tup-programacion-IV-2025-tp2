@@ -1,0 +1,84 @@
+@url = http://localhost:3000/api
+
+### Validacion de body
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "",
+    "completada": "si"
+}
+### Validacion de body
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "sembrar",
+    "completada": "sip"
+}
+
+### Validacion de body
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "lavar cosas",
+    "completada": "sip"
+}
+
+### Crear tareas
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "sembrar",
+    "completada": true
+}
+###
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": 5,
+    "completada": false
+}
+
+###
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "cocinar algo rico   ",
+    "completada": "no terminada"
+}
+### Todas las tareas
+GET {{url}}/tareas
+
+### Tareas no completadas (2,no)
+GET {{url}}/tareas?filtro= no
+
+### Tareas completadas (1, si)
+GET {{url}}/tareas?filtro=si
+
+### 
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "tarea": "lavar el auto",
+    "completada": "si"
+}
+
+### 
+
+PUT {{url}}/tareas/4
+Content-Type: application/json
+
+{
+    "tarea": "limpiar el escritorio",
+    "completada": "si"
+}
+
+###
+DELETE {{url}}/tareas/90
+
